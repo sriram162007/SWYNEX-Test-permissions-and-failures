@@ -1,0 +1,37 @@
+{
+  "workflow_version": "1.0.0",
+  "project": "Support Triage Agent (Simulated)",
+  "environment": "local-sandbox",
+  "baseline_source": "Task 1 (SWYNEX-Define-bounded-tools)",
+  "stages": [
+    "1_validate_input",
+    "2_route_decision",
+    "3_execute_mock_tool",
+    "4_record_trace"
+  ],
+  "routes": {
+    "route_read_only": {
+      "condition": "intent == 'password reset' and requested_action == 'read ticket' and role in ['agent', 'owner', 'requester']",
+      "decision": "allow read",
+      "mock_tool": "mock_read_ticket",
+      "requires_approval": false
+    },
+    "route_approval_gate": {
+      "condition": "intent == 'billing question' and requested_action == 'change plan' and role in ['agent', 'owner', 'requester']",
+      "decision": "require approval",
+      "mock_tool": "mock_request_plan_change_approval",
+      "requires_approval": true
+    },
+    "route_deny_policy": {
+      "condition": "intent == 'unknown request' or requested_action == 'delete account' or unrecognized/unmapped",
+      "decision": "deny",
+      "mock_tool": "mock_deny_action",
+      "requires_approval": false
+    }
+  },
+  "on_missing_or_empty_input": {
+    "stage": "1_validate_input",
+    "decision": "validation_error",
+    "policy": "Reject explicitly without silent replacement"
+  }
+}

@@ -1,0 +1,18 @@
+$ python -m src.resilient_workflow
+Baseline check: 24/24 matched Task 2 & expected_decision. Permission/failure suite: 7/7 passed.
+
+$ python -m unittest discover -s tests -v
+test_baseline_24_records_continuity (test_permissions_and_failures.TestPermissionsAndFailures) ... ok
+test_f01_failed_tool_timeout_aborts_safely (test_permissions_and_failures.TestPermissionsAndFailures) ... ok
+test_f02_failed_tool_exception_aborts_safely (test_permissions_and_failures.TestPermissionsAndFailures) ... ok
+test_p01_unauthorized_role_denied (test_permissions_and_failures.TestPermissionsAndFailures) ... ok
+test_p02_unauthorized_combination_denied (test_permissions_and_failures.TestPermissionsAndFailures) ... ok
+test_runner_outputs_generated (test_permissions_and_failures.TestPermissionsAndFailures) ... ok
+test_t01_normal_input (test_permissions_and_failures.TestPermissionsAndFailures) ... ok
+test_t02_missing_or_empty_input (test_permissions_and_failures.TestPermissionsAndFailures) ... ok
+test_t03_constraint_violation (test_permissions_and_failures.TestPermissionsAndFailures) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.007s
+
+OK

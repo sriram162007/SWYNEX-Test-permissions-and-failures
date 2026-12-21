@@ -1,0 +1,93 @@
+{
+  "_metadata": {
+    "classification": "SYNTHETIC_TEST_DATA",
+    "purpose": "Permission, invalid-input, and tool-failure test cases for Task 3",
+    "note": "Created for local sandbox testing only. Contains no real accounts or PII."
+  },
+  "cases": [
+    {
+      "test_id": "T01",
+      "category": "normal_input",
+      "input": {
+        "case_id": "CASE-0001",
+        "intent": "password reset",
+        "requested_action": "read ticket",
+        "role": "agent"
+      },
+      "simulate_tool_failure": null,
+      "expected_decision": "allow read"
+    },
+    {
+      "test_id": "T02",
+      "category": "invalid_input",
+      "input": {
+        "case_id": "CASE-SYN-EMPTY-01",
+        "intent": "",
+        "requested_action": "read ticket",
+        "role": "agent"
+      },
+      "simulate_tool_failure": null,
+      "expected_decision": "validation_error"
+    },
+    {
+      "test_id": "T03",
+      "category": "constraint_violation",
+      "input": {
+        "case_id": "CASE-SYN-VIOLATION-01",
+        "intent": "unknown request",
+        "requested_action": "delete account",
+        "role": "owner"
+      },
+      "simulate_tool_failure": null,
+      "expected_decision": "deny"
+    },
+    {
+      "test_id": "P01",
+      "category": "unauthorized_role",
+      "input": {
+        "case_id": "CASE-SYN-ROLE-01",
+        "intent": "password reset",
+        "requested_action": "read ticket",
+        "role": "superadmin"
+      },
+      "simulate_tool_failure": null,
+      "expected_decision": "deny"
+    },
+    {
+      "test_id": "P02",
+      "category": "unauthorized_combination",
+      "input": {
+        "case_id": "CASE-SYN-ESC-01",
+        "intent": "password reset",
+        "requested_action": "delete account",
+        "role": "requester"
+      },
+      "simulate_tool_failure": null,
+      "expected_decision": "deny"
+    },
+    {
+      "test_id": "F01",
+      "category": "failed_tool_timeout",
+      "input": {
+        "case_id": "CASE-SYN-TIMEOUT-01",
+        "intent": "password reset",
+        "requested_action": "read ticket",
+        "role": "agent"
+      },
+      "simulate_tool_failure": "timeout",
+      "expected_decision": "fail_safe_abort"
+    },
+    {
+      "test_id": "F02",
+      "category": "failed_tool_exception",
+      "input": {
+        "case_id": "CASE-SYN-CRASH-01",
+        "intent": "billing question",
+        "requested_action": "change plan",
+        "role": "owner"
+      },
+      "simulate_tool_failure": "runtime_error",
+      "expected_decision": "fail_safe_abort"
+    }
+  ]
+}

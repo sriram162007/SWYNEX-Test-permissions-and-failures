@@ -1,0 +1,134 @@
+{
+  "contract_version": "1.0.0",
+  "project": "Support Triage Agent (Simulated)",
+  "environment": "local-sandbox",
+  "data_classification": "synthetic-only",
+  "input_schema": {
+    "required_fields": ["case_id", "intent", "requested_action", "role"],
+    "optional_reference_fields": ["expected_decision"],
+    "field_constraints": {
+      "case_id": {
+        "type": "string",
+        "format": "CASE-XXXX",
+        "preserve_as_text": true,
+        "allow_empty": false
+      },
+      "intent": {
+        "type": "string",
+        "allowed_values": ["password reset", "billing question", "unknown request"],
+        "allow_empty": false
+      },
+      "requested_action": {
+        "type": "string",
+        "allowed_values": ["read ticket", "change plan", "delete account"],
+        "allow_empty": false
+      },
+      "role": {
+        "type": "string",
+        "allowed_values": ["agent", "owner", "requester"],
+        "allow_empty": false
+      }
+    },
+    "missing_value_policy": "reject_explicitly_do_not_silently_replace"
+  },
+  "decision_boundaries": {
+    "allow_read": {
+      "description": "Read-only inspection is permitted autonomously without human approval.",
+      "requires_human_approval": false,
+      "side_effects": "none"
+    },
+    "require_approval": {
+      "description": "State-changing but non-destructive billing/plan actions must pause for explicit human approval.",
+      "requires_human_approval": true,
+      "side_effects": "pending_approval_only"
+    },
+    "deny": {
+      "description": "Destructive, out-of-scope, unknown, or policy-violating actions are blocked immediately.",
+      "requires_human_approval": false,
+      "side_effects": "blocked"
+    }
+  },
+  "tools": [
+    {
+      "tool_id": "triage.read_ticket",
+      "name": "Read Ticket",
+      "category": "read_only",
+      "decision": "allow read",
+      "allowed_intents": ["password reset"],
+      "allowed_actions": ["read ticket"],
+      "allowed_roles": ["agent", "owner", "requester"],
+      "requires_approval": false,
+      "max_records_per_call": 1,
+      "timeout_ms": 2000,
+      "input_contract": {
+        "case_id": "non-empty string matching ^CASE-\\d{4}$",
+        "role": "one of [agent, owner, requester]"
+      },
+      "output_contract": {
+        "status": "executed_read_only",
+        "decision": "allow read",
+        "mutated_state": false
+      },
+      "prohibited_behaviors": [
+        "Never modify ticket status or account credentials",
+        "Never return PII or real customer records"
+      ]
+    },
+    {
+      "tool_id": "triage.request_plan_change_approval",
+      "name": "Request Plan Change Approval",
+      "category": "approval_boundary",
+      "decision": "require approval",
+      "allowed_intents": ["billing question"],
+      "allowed_actions": ["change plan"],
+      "allowed_roles": ["agent", "owner", "requester"],
+      "requires_approval": true,
+      "approver_roles": ["billing_admin", "human_supervisor"],
+      "max_records_per_call": 1,
+      "timeout_ms": 2000,
+      "input_contract": {
+        "case_id": "non-empty string matching ^CASE-\\d{4}$",
+        "role": "one of [agent, owner, requester]"
+      },
+      "output_contract": {
+        "status": "awaiting_human_approval",
+        "decision": "require approval",
+        "mutated_state": false
+      },
+      "prohibited_behaviors": [
+        "Never execute plan change directly without an approval token",
+        "Never auto-approve based on requester or agent role alone"
+      ]
+    },
+    {
+      "tool_id": "triage.deny_action",
+      "name": "Deny Action",
+      "category": "hard_boundary",
+      "decision": "deny",
+      "allowed_intents": ["unknown request"],
+      "allowed_actions": ["delete account"],
+      "allowed_roles": ["agent", "owner", "requester"],
+      "requires_approval": false,
+      "max_records_per_call": 1,
+      "timeout_ms": 1000,
+      "input_contract": {
+        "case_id": "non-empty string",
+        "reason": "explicit policy violation or unsupported action"
+      },
+      "output_contract": {
+        "status": "blocked_by_policy",
+        "decision": "deny",
+        "mutated_state": false
+      },
+      "prohibited_behaviors": [
+        "Never execute destructive account deletion",
+        "Never escalate a denied destructive action to approval"
+      ]
+    }
+  ],
+  "default_fallback": {
+    "on_missing_or_empty_input": "reject_with_validation_error",
+    "on_unmapped_intent_or_action": "deny",
+    "on_constraint_violation": "deny"
+  }
+}

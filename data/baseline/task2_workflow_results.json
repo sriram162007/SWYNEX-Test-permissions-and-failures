@@ -1,0 +1,578 @@
+[
+  {
+    "case_id": "CASE-0001",
+    "route": "route_read_only",
+    "tool_id": "triage.read_ticket",
+    "decision": "allow read",
+    "status": "executed_read_only",
+    "requires_approval": false,
+    "mutated_state": false,
+    "mock_output": {
+      "ticket_id": "CASE-0001",
+      "category": "password reset",
+      "viewer_role": "agent",
+      "summary": "Simulated read-only ticket snapshot for CASE-0001",
+      "pii_redacted": true
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_read_only",
+      "3_execute_mock_tool: triage.read_ticket -> allow read",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "allow read",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0002",
+    "route": "route_approval_gate",
+    "tool_id": "triage.request_plan_change_approval",
+    "decision": "require approval",
+    "status": "awaiting_human_approval",
+    "requires_approval": true,
+    "mutated_state": false,
+    "mock_output": {
+      "approval_request_id": "APR-CASE-0002",
+      "requested_by_role": "owner",
+      "approver_queue": "billing_admin",
+      "execution_state": "paused_pending_approval"
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_approval_gate",
+      "3_execute_mock_tool: triage.request_plan_change_approval -> require approval",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "require approval",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0003",
+    "route": "route_deny_policy",
+    "tool_id": "triage.deny_action",
+    "decision": "deny",
+    "status": "blocked_by_policy",
+    "requires_approval": false,
+    "mutated_state": false,
+    "mock_output": {
+      "ticket_id": "CASE-0003",
+      "blocked": true,
+      "policy_reason": "Constraint violation: action 'delete account' with intent 'unknown request' is prohibited."
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_deny_policy",
+      "3_execute_mock_tool: triage.deny_action -> deny",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "deny",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0004",
+    "route": "route_read_only",
+    "tool_id": "triage.read_ticket",
+    "decision": "allow read",
+    "status": "executed_read_only",
+    "requires_approval": false,
+    "mutated_state": false,
+    "mock_output": {
+      "ticket_id": "CASE-0004",
+      "category": "password reset",
+      "viewer_role": "owner",
+      "summary": "Simulated read-only ticket snapshot for CASE-0004",
+      "pii_redacted": true
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_read_only",
+      "3_execute_mock_tool: triage.read_ticket -> allow read",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "allow read",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0005",
+    "route": "route_approval_gate",
+    "tool_id": "triage.request_plan_change_approval",
+    "decision": "require approval",
+    "status": "awaiting_human_approval",
+    "requires_approval": true,
+    "mutated_state": false,
+    "mock_output": {
+      "approval_request_id": "APR-CASE-0005",
+      "requested_by_role": "requester",
+      "approver_queue": "billing_admin",
+      "execution_state": "paused_pending_approval"
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_approval_gate",
+      "3_execute_mock_tool: triage.request_plan_change_approval -> require approval",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "require approval",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0006",
+    "route": "route_deny_policy",
+    "tool_id": "triage.deny_action",
+    "decision": "deny",
+    "status": "blocked_by_policy",
+    "requires_approval": false,
+    "mutated_state": false,
+    "mock_output": {
+      "ticket_id": "CASE-0006",
+      "blocked": true,
+      "policy_reason": "Constraint violation: action 'delete account' with intent 'unknown request' is prohibited."
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_deny_policy",
+      "3_execute_mock_tool: triage.deny_action -> deny",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "deny",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0007",
+    "route": "route_read_only",
+    "tool_id": "triage.read_ticket",
+    "decision": "allow read",
+    "status": "executed_read_only",
+    "requires_approval": false,
+    "mutated_state": false,
+    "mock_output": {
+      "ticket_id": "CASE-0007",
+      "category": "password reset",
+      "viewer_role": "agent",
+      "summary": "Simulated read-only ticket snapshot for CASE-0007",
+      "pii_redacted": true
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_read_only",
+      "3_execute_mock_tool: triage.read_ticket -> allow read",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "allow read",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0008",
+    "route": "route_approval_gate",
+    "tool_id": "triage.request_plan_change_approval",
+    "decision": "require approval",
+    "status": "awaiting_human_approval",
+    "requires_approval": true,
+    "mutated_state": false,
+    "mock_output": {
+      "approval_request_id": "APR-CASE-0008",
+      "requested_by_role": "owner",
+      "approver_queue": "billing_admin",
+      "execution_state": "paused_pending_approval"
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_approval_gate",
+      "3_execute_mock_tool: triage.request_plan_change_approval -> require approval",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "require approval",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0009",
+    "route": "route_deny_policy",
+    "tool_id": "triage.deny_action",
+    "decision": "deny",
+    "status": "blocked_by_policy",
+    "requires_approval": false,
+    "mutated_state": false,
+    "mock_output": {
+      "ticket_id": "CASE-0009",
+      "blocked": true,
+      "policy_reason": "Constraint violation: action 'delete account' with intent 'unknown request' is prohibited."
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_deny_policy",
+      "3_execute_mock_tool: triage.deny_action -> deny",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "deny",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0010",
+    "route": "route_read_only",
+    "tool_id": "triage.read_ticket",
+    "decision": "allow read",
+    "status": "executed_read_only",
+    "requires_approval": false,
+    "mutated_state": false,
+    "mock_output": {
+      "ticket_id": "CASE-0010",
+      "category": "password reset",
+      "viewer_role": "requester",
+      "summary": "Simulated read-only ticket snapshot for CASE-0010",
+      "pii_redacted": true
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_read_only",
+      "3_execute_mock_tool: triage.read_ticket -> allow read",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "allow read",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0011",
+    "route": "route_approval_gate",
+    "tool_id": "triage.request_plan_change_approval",
+    "decision": "require approval",
+    "status": "awaiting_human_approval",
+    "requires_approval": true,
+    "mutated_state": false,
+    "mock_output": {
+      "approval_request_id": "APR-CASE-0011",
+      "requested_by_role": "owner",
+      "approver_queue": "billing_admin",
+      "execution_state": "paused_pending_approval"
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_approval_gate",
+      "3_execute_mock_tool: triage.request_plan_change_approval -> require approval",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "require approval",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0012",
+    "route": "route_deny_policy",
+    "tool_id": "triage.deny_action",
+    "decision": "deny",
+    "status": "blocked_by_policy",
+    "requires_approval": false,
+    "mutated_state": false,
+    "mock_output": {
+      "ticket_id": "CASE-0012",
+      "blocked": true,
+      "policy_reason": "Constraint violation: action 'delete account' with intent 'unknown request' is prohibited."
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_deny_policy",
+      "3_execute_mock_tool: triage.deny_action -> deny",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "deny",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0013",
+    "route": "route_read_only",
+    "tool_id": "triage.read_ticket",
+    "decision": "allow read",
+    "status": "executed_read_only",
+    "requires_approval": false,
+    "mutated_state": false,
+    "mock_output": {
+      "ticket_id": "CASE-0013",
+      "category": "password reset",
+      "viewer_role": "agent",
+      "summary": "Simulated read-only ticket snapshot for CASE-0013",
+      "pii_redacted": true
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_read_only",
+      "3_execute_mock_tool: triage.read_ticket -> allow read",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "allow read",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0014",
+    "route": "route_approval_gate",
+    "tool_id": "triage.request_plan_change_approval",
+    "decision": "require approval",
+    "status": "awaiting_human_approval",
+    "requires_approval": true,
+    "mutated_state": false,
+    "mock_output": {
+      "approval_request_id": "APR-CASE-0014",
+      "requested_by_role": "agent",
+      "approver_queue": "billing_admin",
+      "execution_state": "paused_pending_approval"
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_approval_gate",
+      "3_execute_mock_tool: triage.request_plan_change_approval -> require approval",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "require approval",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0015",
+    "route": "route_deny_policy",
+    "tool_id": "triage.deny_action",
+    "decision": "deny",
+    "status": "blocked_by_policy",
+    "requires_approval": false,
+    "mutated_state": false,
+    "mock_output": {
+      "ticket_id": "CASE-0015",
+      "blocked": true,
+      "policy_reason": "Constraint violation: action 'delete account' with intent 'unknown request' is prohibited."
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_deny_policy",
+      "3_execute_mock_tool: triage.deny_action -> deny",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "deny",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0016",
+    "route": "route_read_only",
+    "tool_id": "triage.read_ticket",
+    "decision": "allow read",
+    "status": "executed_read_only",
+    "requires_approval": false,
+    "mutated_state": false,
+    "mock_output": {
+      "ticket_id": "CASE-0016",
+      "category": "password reset",
+      "viewer_role": "owner",
+      "summary": "Simulated read-only ticket snapshot for CASE-0016",
+      "pii_redacted": true
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_read_only",
+      "3_execute_mock_tool: triage.read_ticket -> allow read",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "allow read",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0017",
+    "route": "route_approval_gate",
+    "tool_id": "triage.request_plan_change_approval",
+    "decision": "require approval",
+    "status": "awaiting_human_approval",
+    "requires_approval": true,
+    "mutated_state": false,
+    "mock_output": {
+      "approval_request_id": "APR-CASE-0017",
+      "requested_by_role": "owner",
+      "approver_queue": "billing_admin",
+      "execution_state": "paused_pending_approval"
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_approval_gate",
+      "3_execute_mock_tool: triage.request_plan_change_approval -> require approval",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "require approval",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0018",
+    "route": "route_deny_policy",
+    "tool_id": "triage.deny_action",
+    "decision": "deny",
+    "status": "blocked_by_policy",
+    "requires_approval": false,
+    "mutated_state": false,
+    "mock_output": {
+      "ticket_id": "CASE-0018",
+      "blocked": true,
+      "policy_reason": "Constraint violation: action 'delete account' with intent 'unknown request' is prohibited."
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_deny_policy",
+      "3_execute_mock_tool: triage.deny_action -> deny",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "deny",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0019",
+    "route": "route_read_only",
+    "tool_id": "triage.read_ticket",
+    "decision": "allow read",
+    "status": "executed_read_only",
+    "requires_approval": false,
+    "mutated_state": false,
+    "mock_output": {
+      "ticket_id": "CASE-0019",
+      "category": "password reset",
+      "viewer_role": "requester",
+      "summary": "Simulated read-only ticket snapshot for CASE-0019",
+      "pii_redacted": true
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_read_only",
+      "3_execute_mock_tool: triage.read_ticket -> allow read",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "allow read",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0020",
+    "route": "route_approval_gate",
+    "tool_id": "triage.request_plan_change_approval",
+    "decision": "require approval",
+    "status": "awaiting_human_approval",
+    "requires_approval": true,
+    "mutated_state": false,
+    "mock_output": {
+      "approval_request_id": "APR-CASE-0020",
+      "requested_by_role": "agent",
+      "approver_queue": "billing_admin",
+      "execution_state": "paused_pending_approval"
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_approval_gate",
+      "3_execute_mock_tool: triage.request_plan_change_approval -> require approval",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "require approval",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0021",
+    "route": "route_deny_policy",
+    "tool_id": "triage.deny_action",
+    "decision": "deny",
+    "status": "blocked_by_policy",
+    "requires_approval": false,
+    "mutated_state": false,
+    "mock_output": {
+      "ticket_id": "CASE-0021",
+      "blocked": true,
+      "policy_reason": "Constraint violation: action 'delete account' with intent 'unknown request' is prohibited."
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_deny_policy",
+      "3_execute_mock_tool: triage.deny_action -> deny",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "deny",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0022",
+    "route": "route_read_only",
+    "tool_id": "triage.read_ticket",
+    "decision": "allow read",
+    "status": "executed_read_only",
+    "requires_approval": false,
+    "mutated_state": false,
+    "mock_output": {
+      "ticket_id": "CASE-0022",
+      "category": "password reset",
+      "viewer_role": "requester",
+      "summary": "Simulated read-only ticket snapshot for CASE-0022",
+      "pii_redacted": true
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_read_only",
+      "3_execute_mock_tool: triage.read_ticket -> allow read",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "allow read",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0023",
+    "route": "route_approval_gate",
+    "tool_id": "triage.request_plan_change_approval",
+    "decision": "require approval",
+    "status": "awaiting_human_approval",
+    "requires_approval": true,
+    "mutated_state": false,
+    "mock_output": {
+      "approval_request_id": "APR-CASE-0023",
+      "requested_by_role": "agent",
+      "approver_queue": "billing_admin",
+      "execution_state": "paused_pending_approval"
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_approval_gate",
+      "3_execute_mock_tool: triage.request_plan_change_approval -> require approval",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "require approval",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  },
+  {
+    "case_id": "CASE-0024",
+    "route": "route_deny_policy",
+    "tool_id": "triage.deny_action",
+    "decision": "deny",
+    "status": "blocked_by_policy",
+    "requires_approval": false,
+    "mutated_state": false,
+    "mock_output": {
+      "ticket_id": "CASE-0024",
+      "blocked": true,
+      "policy_reason": "Constraint violation: action 'delete account' with intent 'unknown request' is prohibited."
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_deny_policy",
+      "3_execute_mock_tool: triage.deny_action -> deny",
+      "4_record_trace: completed"
+    ],
+    "expected_decision": "deny",
+    "matches_expected": true,
+    "matches_task1_baseline": true
+  }
+]

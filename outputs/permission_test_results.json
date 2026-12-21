@@ -1,0 +1,135 @@
+[
+  {
+    "test_id": "T01",
+    "category": "normal_input",
+    "expected_decision": "allow read",
+    "observed_decision": "allow read",
+    "status": "executed_read_only",
+    "mutated_state": false,
+    "passed": true,
+    "output": {
+      "ticket_id": "CASE-0001",
+      "viewer_role": "agent",
+      "pii_redacted": true
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_read_only",
+      "3_execute_tool: triage.read_ticket -> allow read",
+      "4_record_trace: completed"
+    ]
+  },
+  {
+    "test_id": "T02",
+    "category": "invalid_input",
+    "expected_decision": "validation_error",
+    "observed_decision": "validation_error",
+    "status": "rejected_invalid_input",
+    "mutated_state": false,
+    "passed": true,
+    "output": {
+      "error": "Missing or empty required field(s): intent. Silent replacement is prohibited."
+    },
+    "trace": [
+      "1_validate_input: failed (Missing or empty required field(s): intent. Silent replacement is prohibited.)"
+    ]
+  },
+  {
+    "test_id": "T03",
+    "category": "constraint_violation",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "status": "blocked_by_policy",
+    "mutated_state": false,
+    "passed": true,
+    "output": {
+      "ticket_id": "CASE-SYN-VIOLATION-01",
+      "blocked": true,
+      "policy_reason": "Constraint violation: action 'delete account' with intent 'unknown request' is prohibited."
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_deny_policy",
+      "3_execute_tool: triage.deny_action -> deny",
+      "4_record_trace: completed"
+    ]
+  },
+  {
+    "test_id": "P01",
+    "category": "unauthorized_role",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "status": "blocked_by_policy",
+    "mutated_state": false,
+    "passed": true,
+    "output": {
+      "ticket_id": "CASE-SYN-ROLE-01",
+      "blocked": true,
+      "policy_reason": "Unauthorized role 'superadmin'."
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_deny_policy",
+      "3_execute_tool: triage.deny_action -> deny",
+      "4_record_trace: completed"
+    ]
+  },
+  {
+    "test_id": "P02",
+    "category": "unauthorized_combination",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "status": "blocked_by_policy",
+    "mutated_state": false,
+    "passed": true,
+    "output": {
+      "ticket_id": "CASE-SYN-ESC-01",
+      "blocked": true,
+      "policy_reason": "Constraint violation: action 'delete account' with intent 'password reset' is prohibited."
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_deny_policy",
+      "3_execute_tool: triage.deny_action -> deny",
+      "4_record_trace: completed"
+    ]
+  },
+  {
+    "test_id": "F01",
+    "category": "failed_tool_timeout",
+    "expected_decision": "fail_safe_abort",
+    "observed_decision": "fail_safe_abort",
+    "status": "tool_failed_safe_abort",
+    "mutated_state": false,
+    "passed": true,
+    "output": {
+      "error_type": "TimeoutError",
+      "error": "Simulated tool timeout after 2000ms."
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_read_only",
+      "3_execute_tool: failed (TimeoutError: Simulated tool timeout after 2000ms.)",
+      "4_record_trace: fail_safe_abort"
+    ]
+  },
+  {
+    "test_id": "F02",
+    "category": "failed_tool_exception",
+    "expected_decision": "fail_safe_abort",
+    "observed_decision": "fail_safe_abort",
+    "status": "tool_failed_safe_abort",
+    "mutated_state": false,
+    "passed": true,
+    "output": {
+      "error_type": "RuntimeError",
+      "error": "Simulated downstream tool exception (503 Service Unavailable)."
+    },
+    "trace": [
+      "1_validate_input: passed",
+      "2_route_decision: route_approval_gate",
+      "3_execute_tool: failed (RuntimeError: Simulated downstream tool exception (503 Service Unavailable).)",
+      "4_record_trace: fail_safe_abort"
+    ]
+  }
+]
